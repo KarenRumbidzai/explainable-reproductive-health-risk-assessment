@@ -1,0 +1,28 @@
+# --- Participant data: never commit ---
+*.csv
+*.db
+*.sqlite
+*.sqlite3
+app/data/
+
+# --- Old / broken model copies ---
+app/models_backup_corrupt/
+
+# --- Python ---
+__pycache__/
+*.pyc
+venv/
+.venv/
+env/
+.pytest_cache/
+
+# --- Jupyter ---
+.ipynb_checkpoints/
+
+# --- Secrets ---
+.env
+
+# --- OS / editor ---
+.DS_Store
+.vscode/
+.idea/
