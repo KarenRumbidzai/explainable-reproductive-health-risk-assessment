@@ -1,14 +1,14 @@
-{% extends "base.html" %}
-{% block title %}Dashboard{% endblock %}
-{% block page_title %}Dashboard{% endblock %}
-{% block page_subtitle %}Overview of the model's training data and everyone assessed so far{% endblock %}
-
-{% block content %}
+{% extends "base.html" %} {% block title %}Dashboard{% endblock %} {% block
+page_title %}Dashboard{% endblock %} {% block page_subtitle %}Overview of the
+model's training data and everyone assessed so far{% endblock %} {% block
+content %}
 
 <div class="tile-grid">
   <div class="tile">
     <div class="tile-label">Training Respondents</div>
-    <div class="tile-value">{{ dataset_stats.n_respondents if dataset_stats else '—' }}</div>
+    <div class="tile-value">
+      {{ dataset_stats.n_respondents if dataset_stats else '-' }}
+    </div>
   </div>
   <div class="tile">
     <div class="tile-label">Members Registered</div>
@@ -27,36 +27,58 @@
 <div class="grid-2">
   <div class="card">
     <div class="card-header">
-      <h2>Registered Members — Risk Distribution</h2>
+      <h2>Registered Members - Risk Distribution</h2>
       <span class="hint">{{ member_count }} total</span>
     </div>
     {% if member_count > 0 %}
     <div class="chart-wrap"><canvas id="riskDonut"></canvas></div>
     {% else %}
-    <div class="empty-state">No members registered yet.<br><a href="{{ url_for('predict') }}">Run your first prediction &rarr;</a></div>
+    <div class="empty-state">
+      No members registered yet.<br /><a href="{{ url_for('predict') }}"
+        >Run your first prediction &rarr;</a
+      >
+    </div>
     {% endif %}
   </div>
 
   <div class="card">
     <div class="card-header">
-      <h2>Training Dataset — Risk Distribution</h2>
-      <span class="hint">{{ dataset_stats.n_respondents if dataset_stats else 0 }} respondents</span>
+      <h2>Training Dataset - Risk Distribution</h2>
+      <span class="hint"
+        >{{ dataset_stats.n_respondents if dataset_stats else 0 }}
+        respondents</span
+      >
     </div>
     {% if dataset_stats %}
     <div class="prob-bars">
       <div class="prob-row">
         <span class="prob-label">Low</span>
-        <div class="prob-track"><div class="prob-fill" style="width: {{ dataset_stats.low_pct }}%; background: var(--risk-low);"></div></div>
+        <div class="prob-track">
+          <div
+            class="prob-fill"
+            style="width: {{ dataset_stats.low_pct }}%; background: var(--risk-low);"
+          ></div>
+        </div>
         <span class="prob-pct">{{ dataset_stats.low_pct }}%</span>
       </div>
       <div class="prob-row">
         <span class="prob-label">Moderate</span>
-        <div class="prob-track"><div class="prob-fill" style="width: {{ dataset_stats.moderate_pct }}%; background: var(--risk-moderate);"></div></div>
+        <div class="prob-track">
+          <div
+            class="prob-fill"
+            style="width: {{ dataset_stats.moderate_pct }}%; background: var(--risk-moderate);"
+          ></div>
+        </div>
         <span class="prob-pct">{{ dataset_stats.moderate_pct }}%</span>
       </div>
       <div class="prob-row">
         <span class="prob-label">High</span>
-        <div class="prob-track"><div class="prob-fill" style="width: {{ dataset_stats.high_pct }}%; background: var(--risk-high);"></div></div>
+        <div class="prob-track">
+          <div
+            class="prob-fill"
+            style="width: {{ dataset_stats.high_pct }}%; background: var(--risk-high);"
+          ></div>
+        </div>
         <span class="prob-pct">{{ dataset_stats.high_pct }}%</span>
       </div>
     </div>
@@ -100,13 +122,24 @@
   {% if recent_members %}
   <div class="table-scroll">
     <table class="data-table">
-      <thead><tr><th>Name</th><th>Province</th><th>Predicted Risk</th><th>Registered</th></tr></thead>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Province</th>
+          <th>Predicted Risk</th>
+          <th>Registered</th>
+        </tr>
+      </thead>
       <tbody>
         {% for m in recent_members %}
         <tr>
           <td>{{ m.full_name }}</td>
           <td>{{ m.province }}</td>
-          <td><span class="risk-pill {{ m.predicted_risk }}">{{ m.predicted_risk }}</span></td>
+          <td>
+            <span class="risk-pill {{ m.predicted_risk }}"
+              >{{ m.predicted_risk }}</span
+            >
+          </td>
           <td>{{ m.registered_at }}</td>
         </tr>
         {% endfor %}
